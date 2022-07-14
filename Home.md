@@ -29,3 +29,68 @@
 4. Run a wget command to get the videos from MinIO to the Nginx app ($wget -O videoName "url of the video from MinIO").
 > `wget -O smc240p.mp4 "http://minio-s3-mwc-vod.apps.compact2.openshift.smc/mwc-vod/smc240p.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=uB8koiy5fjm8UKkyyEkD%2F20220217%2F%2Fs3%2Faws4_request&X-Amz-Date=20220217T061822Z&X-Amz-Expires=432000&X-Amz-SignedHeaders=host&X-Amz-Signature=0408550ee67c40ba3150304b2cd82b4874727a9c58feba8984a885fb92ca2a03"`
 5. Insert the videos in your code and add hls.js to get the video from nginx and displaying it on the webpage.
+
+***
+
+## Deployment of MinIO
+1. Create a persistent volume claim configuration file for MinIO.
+> ```
+> apiVersion: v1
+> kind: PersistentVolumeClaim
+> metadata:
+>   name: minio-pv-claim
+>   labels:
+>     app: minio-s3
+> spec:
+>   accessModes:
+>     - ReadWriteOnce
+>   resources:
+>     # This is the request for storage. Should be available in the cluster.
+>     requests:
+>       storage: 100Gi
+>   storageClassName: ocs-storagecluster-cephfs
+> ```
+2. Create a configuration file (yaml) passing environmental variables and insert the persistent claim.
+> ```
+> apiVersion: apps/v1
+> kind: Deployment
+> metadata:
+>   labels:
+>     app: minio-s3
+>   name: minio-deployment
+>   namespace: video-on-demand
+> spec:
+>   replicas: 1
+>   selector:
+>     matchLabels:
+>       app: minio-s3
+>   replicas: 1
+>   revisionHistoryLimit: 10
+>   selector:
+>     matchLabels:
+>       app: minio-s3
+>   strategy:
+>     type: Recreate
+>   template:
+>     metadata:
+>       labels:
+>         app: minio-s3
+>     spec:
+>       containers:
+>       - args:
+>         - gateway
+>         - s3
+>         - 'https://s3.openshift-storage.svc.cluster.local/'
+>         - /storage
+>         env:
+>         - name: MINIO_ACCESS_KEY
+>           value: {ACCESS_KEY}
+>         - name: MINIO_SECRET_KEY
+>           value: {SECRET_KEY}
+>         image: docker.io/minio/minio:RELEASE.2020-12-29T23-29-29Z
+>         imagePullPolicy: IfNotPresent
+>         name: minio-s3
+>         ports:
+>         - containerPort: 9000
+>           protocol: TCP
+> ```
