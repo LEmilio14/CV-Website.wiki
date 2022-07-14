@@ -28,4 +28,4 @@
 > `$cd opt/static/videos/`
 4. Run a wget command to get the videos from MinIO to the Nginx app ($wget -O videoName "url of the video from MinIO").
 > `wget -O smc240p.mp4 "http://minio-s3-mwc-vod.apps.compact2.openshift.smc/mwc-vod/smc240p.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=uB8koiy5fjm8UKkyyEkD%2F20220217%2F%2Fs3%2Faws4_request&X-Amz-Date=20220217T061822Z&X-Amz-Expires=432000&X-Amz-SignedHeaders=host&X-Amz-Signature=0408550ee67c40ba3150304b2cd82b4874727a9c58feba8984a885fb92ca2a03"`
-5. Insert the videos in you code and add hls.js to get the video from nginx and displaying it on the webpage.
+5. Insert the videos in your code and add hls.js to get the video from nginx and displaying it on the webpage.
