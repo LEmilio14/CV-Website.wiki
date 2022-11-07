@@ -94,3 +94,58 @@
 >         - containerPort: 9000
 >           protocol: TCP
 > ```
+
+***
+
+## Redis on Minikube
+1. redis-deploymeny.yaml  ---> For Redis OpenSource instance
+> ```
+> apiVersion: apps/v1
+> kind: Deployment
+> metadata:
+>   name: redisoss-deployment
+>   lebels:
+>     app: redisoss-server
+> spec:
+>   replicas: 1
+>   selector:
+>     matchLabels:
+>       app: redisoss-server
+>   template:
+>     metadata:
+>       labels:
+>         app: redisoss-server
+>     spec:
+>     - name: redis
+>       image: redislabs/redismod:latest
+>       ports:
+>       - containerPort: 6379
+2. redis-bank-deployment  ----> Redis bank instance
+>apiVersion: apps/v1
+>kind: Deployment
+>metadata:
+>  name: redis-bank
+>  labels:
+>    app: redis-bank
+>spec:
+>  replicas: 1
+>  selector
+>  matchLabels:
+>    app: redis-bank
+>  template:
+>    metadata:
+>      labels:
+>        app: redis-bank
+>    spec:
+>      containers:
+>      - name: redis-bank
+>        image: 
+>        ports:
+>        - containerPort: 8080
+>        env:
+>        - name: SPRING_REDIS_HOST
+>          value: "redisoss-deployment"
+>        - name: SPRING_REDIS_PORT
+>          value: 6379
+>        - name: SPRING_REDIS_PASSWORD
+>          value: "REDIS PASSWORD HERE"
