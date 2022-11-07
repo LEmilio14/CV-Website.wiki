@@ -120,7 +120,9 @@
 >       image: redislabs/redismod:latest
 >       ports:
 >       - containerPort: 6379
+> ```
 2. redis-bank-deployment  ----> Redis bank instance
+> ```
 >apiVersion: apps/v1
 >kind: Deployment
 >metadata:
@@ -149,3 +151,4 @@
 >          value: 6379
 >        - name: SPRING_REDIS_PASSWORD
 >          value: "REDIS PASSWORD HERE"
+> ```
