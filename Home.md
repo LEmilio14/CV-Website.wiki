@@ -121,7 +121,7 @@
 >       ports:
 >       - containerPort: 6379
 > ```
-2. redis-bank-deployment  ----> Redis bank instance
+2. redis-bank-deployment.yaml  ----> Redis bank instance
 > ```
 >apiVersion: apps/v1
 >kind: Deployment
