@@ -104,7 +104,7 @@
 > kind: Deployment
 > metadata:
 >   name: redisoss-deployment
->   lebels:
+>   labels:
 >     app: redisoss-server
 > spec:
 >   replicas: 1
@@ -116,10 +116,11 @@
 >       labels:
 >         app: redisoss-server
 >     spec:
->     - name: redis
->       image: redislabs/redismod:latest
->       ports:
->       - containerPort: 6379
+>       containers:
+>       - name: redis
+>         image: redislabs/redismod:latest
+>         ports:
+>         - containerPort: 6379
 > ```
 2. redis-bank-deployment.yaml  ----> Redis bank instance
 > ```
