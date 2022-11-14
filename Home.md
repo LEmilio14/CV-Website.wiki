@@ -153,3 +153,15 @@
 >        - name: SPRING_REDIS_PASSWORD
 >          value: "REDIS PASSWORD HERE"
 > ```
+
+***
+## From IB to Ethernet for Mlnx connections
+
+1. Download MLX_OFED or the right MLX package.
+2. `sudo mst start`
+3. check current consifuration:
+    * `sudo mlxconfig -d /dev/mst/mt4123_pciconf0 q |grep LINK_TYPE`
+4. Change each port to ethernet: (1)IB (2)Ethernet
+    * `sudo mlxconfig -y -d /dev/mst/mt4123_pciconf0 set LINK_TYPE_P1=2`
+    * `sudo mlxconfig -y -d /dev/mst/mt4123_pciconf0 set LINK_TYPE_P2=2`
+    * `sudo reboot`
