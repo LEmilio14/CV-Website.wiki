@@ -165,3 +165,16 @@
     * `sudo mlxconfig -y -d /dev/mst/mt4123_pciconf0 set LINK_TYPE_P1=2`
     * `sudo mlxconfig -y -d /dev/mst/mt4123_pciconf0 set LINK_TYPE_P2=2`
     * `sudo reboot`
+***
+
+## Performance Tuning
+> ```
+> sudo apt -y install cpufrequtils linux-cpupower
+>  
+> sudo /bin/cpupower frequency-set -g performance
+> sudo /bin/cpupower -c 0-127 idle-set -d 2
+>  
+> echo 'GOVERNOR="performance"' | sudo tee /etc/default/cpufrequtils
+>  
+> cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+> ```
