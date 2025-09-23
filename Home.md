@@ -181,3 +181,7 @@
 
 
 ***
+
+## Changed Static IP to DCHP IP with Redfish
+> ```
+> Ex: curl -k -u ADMIN:ADMIN -X PATCH -H "Content-Type: application/json" -d '{"DHCPv4": {"DHCPEnabled": true}}' https://172.27.47.11/redfish/v1?Mnagers/1/EthernetInterfaces/1
